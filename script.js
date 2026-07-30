@@ -23,3 +23,25 @@ if (themeToggleButton) {
         }
     });
 }
+
+// Project / Skill Filter Functionality
+const filterButtons = document.querySelectorAll(".filter-btn");
+const skillCards = document.querySelectorAll(".skill-card");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filterValue = button.getAttribute("data-filter");
+
+        skillCards.forEach(card => {
+            if (filterValue === "all" || card.getAttribute("data-category") === filterValue) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+});
