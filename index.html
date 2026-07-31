@@ -173,7 +173,8 @@
 
 /* Modal Box Content */
 .modal-content {
-    background-color: #fff;
+    background-color: #1e1e2f; /* Dark background taaki dark theme ke sath match kare */
+    color: #ffffff;            /* Text color white ho jaye */
     margin: 15% auto;
     padding: 30px;
     border-radius: 8px;
@@ -181,7 +182,7 @@
     max-width: 500px;
     text-align: left;
     position: relative;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
 }
 
 /* Close Button (X) */
@@ -194,6 +195,11 @@
     font-weight: bold;
     cursor: pointer;
 }
+
+.close-btn:hover {
+    color: #ffffff;
+}
+   
 
 .close-btn:hover {
     color: #000;
