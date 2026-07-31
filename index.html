@@ -158,6 +158,46 @@
             font-size: 0.85rem;
             margin-top: 3rem;
         }
+
+        /* Modal Background Overlay */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); 
+}
+
+/* Modal Box Content */
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Close Button (X) */
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #000;
+}
     </style>
 </head>
 <body>
@@ -194,6 +234,10 @@
         <button class="filter-btn" data-filter="automation" style="padding: 8px 15px; margin: 5px; cursor: pointer;">Automation</button>
         </div>
         <!-- Project / Skill Cards with Categories -->
+         <div class="skill-card" data-category="blockchain" onclick="openModal('Crypto Tracking Dashboard', 'Built using Gradio and APIs like CoinGecko and CryptoCompare to fetch live crypto metrics.')">
+        <h3>Crypto Tracking Dashboard</h3>
+        <p>Built using Gradio and APIs like CoinGecko and CryptoCompare.</p>
+        </div>
         <div class="skills-grid">
         <div class="skill-card" data-category="fullstack">HTML5 & CSS3</div>
         <div class="skill-card" data-category="fullstack">JavaScript (ES6+)</div>
@@ -202,6 +246,17 @@
         <div class="skill-card" data-category="fullstack">MongoDB</div>
         <div class="skill-card" data-category="blockchain">Blockchain / Web3</div>
         <div class="skill-card" data-category="automation">Python Automation & Bots</div>
+        </div>
+        <!-- Project Modal Structure -->
+        <div id="projectModal" class="modal">
+        <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2 id="modalTitle">Project Title</h2>
+        <p id="modalDesc">Detailed description of the project goes here...</p>
+        <div id="modalLinks" style="margin-top: 20px;">
+            <!-- Links like GitHub or Live Demo -->
+        </div>
+        </div>
         </div>
         </section>
 

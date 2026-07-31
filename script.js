@@ -45,3 +45,27 @@ filterButtons.forEach(button => {
         });
     });
 });
+
+const modal = document.getElementById("projectModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+const closeBtn = document.querySelector(".close-btn");
+
+// Function to open modal with dynamic content
+function openModal(title, description) {
+    modalTitle.innerText = title;
+    modalDesc.innerText = description;
+    modal.style.display = "block";
+}
+
+// Close modal when clicking on 'X'
+closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+// Close modal when clicking outside the modal box
+window.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+});
